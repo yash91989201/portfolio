@@ -84,22 +84,22 @@ export const projects: Project[] = [
 	},
 	{
 		description:
-			"A fast, keyboard-first project-management and issue-tracking platform for software teams to plan work, track bugs, manage releases, and monitor progress.",
+			"An interior design portfolio site for FK Furniture Interior, showcasing furniture and interior fit-out work.",
 		featured: true,
 		index: 2,
-		liveUrl: "https://github.com/yash91989201/sprint-stack",
-		role: "Full-Stack Developer",
-		title: "Sprint Stack",
+		liveUrl: "https://fkfurnitureinterior.com/",
+		role: "Web Developer",
+		title: "FK Furniture Interior",
 		year: "2026",
 	},
 	{
 		description:
-			"A hyper-connected workspace operating system that brings teams, channels, and real-time presence into a unified interface across web and native apps.",
+			"A Rajasthan travel site, available in preview at its projects subdomain.",
 		featured: true,
 		index: 3,
-		liveUrl: "https://github.com/vivek-workholo/workholo",
-		role: "Contributor",
-		title: "Workholo",
+		liveUrl: "https://tiv-rajasthan.projects.yashrajjaiswal.com/",
+		role: "Web Developer",
+		title: "TIV Rajasthan",
 		year: "2026",
 	},
 ];
