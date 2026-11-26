@@ -2,9 +2,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react";
 import { Button } from "@portfolio/ui/components/button";
 import { FieldGroup } from "@portfolio/ui/components/field";
 import { useAppForm } from "@portfolio/ui/components/form/hooks";
-import { Spinner } from "@portfolio/ui/components/spinner";
 import { formOptions } from "@tanstack/react-form";
-import { toast } from "sonner";
 import type { Profile, SocialLink } from "@/content/homepage";
 import { ContactFormSchema } from "@/lib/schemas/contact";
 import type { ContactFormType } from "@/lib/types";
@@ -38,10 +36,6 @@ export function Contact({ profile }: ContactProps) {
 
 	const form = useAppForm({
 		...contactFormOpts,
-		onSubmit: () => {
-			toast.success("TODO: implement contact form :)");
-			form.reset();
-		},
 		validators: {
 			onSubmit: ContactFormSchema,
 		},
@@ -55,10 +49,10 @@ export function Contact({ profile }: ContactProps) {
 		>
 			<div className="mx-auto max-w-6xl">
 				<div className="flex items-start justify-between">
-					<p className="font-mono text-muted-foreground text-xs uppercase tracking-widest">
+					<p className="text-muted-foreground font-mono text-xs tracking-widest uppercase">
 						<span className="text-primary">04</span> Get in touch
 					</p>
-					<div className="text-right font-mono text-muted-foreground text-xs">
+					<div className="text-muted-foreground text-right font-mono text-xs">
 						<p>~/contact</p>
 						<p className="text-primary">
 							<span aria-hidden="true">●</span> replies in &lt; 24h
@@ -67,19 +61,19 @@ export function Contact({ profile }: ContactProps) {
 				</div>
 
 				<h2
-					className="mt-2 font-mono font-semibold text-3xl tracking-tight sm:text-4xl"
+					className="mt-2 font-mono text-3xl font-semibold tracking-tight sm:text-4xl"
 					id="contact-heading"
 				>
 					Let&apos;s build something.
 				</h2>
 
-				<div className="mt-6 border-border border-t" />
+				<div className="border-border mt-6 border-t" />
 
 				<div className="mt-8 grid gap-10 lg:grid-cols-2">
 					<div className="space-y-6">
 						<div className="space-y-5">
 							<a
-								className="group inline-flex items-center gap-2 font-mono font-semibold text-2xl text-foreground decoration-dotted transition-colors hover:text-primary hover:underline hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+								className="group text-foreground hover:text-primary focus-visible:outline-ring inline-flex items-center gap-2 font-mono text-2xl font-semibold decoration-dotted transition-colors hover:underline hover:underline-offset-8 focus-visible:outline-2 focus-visible:outline-offset-2"
 								href={`mailto:${profile.email}`}
 							>
 								{profile.email}
@@ -90,28 +84,28 @@ export function Contact({ profile }: ContactProps) {
 
 						<dl className="space-y-2 font-mono text-sm">
 							<div className="flex gap-3">
-								<dt className="w-20 shrink-0 text-muted-foreground">
+								<dt className="text-muted-foreground w-20 shrink-0">
 									location
 								</dt>
 								<dd className="text-foreground">{profile.location}</dd>
 							</div>
 							<div className="flex gap-3">
-								<dt className="w-20 shrink-0 text-muted-foreground">status</dt>
+								<dt className="text-muted-foreground w-20 shrink-0">status</dt>
 								<dd className="text-primary">{profile.statusNote}</dd>
 							</div>
 							<div className="flex gap-3">
-								<dt className="w-20 shrink-0 text-muted-foreground">stack</dt>
+								<dt className="text-muted-foreground w-20 shrink-0">stack</dt>
 								<dd className="text-foreground">{profile.stackLine}</dd>
 							</div>
 							{socialLinks.map((link) => (
 								<div className="flex gap-3" key={link.kind}>
-									<dt className="w-20 shrink-0 text-muted-foreground">
+									<dt className="text-muted-foreground w-20 shrink-0">
 										{link.kind}
 									</dt>
 									<dd>
 										<a
 											aria-label={link.label}
-											className="text-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+											className="text-foreground hover:text-primary focus-visible:outline-ring transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
 											href={link.href}
 											rel="noopener noreferrer"
 											target="_blank"
@@ -125,11 +119,11 @@ export function Contact({ profile }: ContactProps) {
 
 						{profile.scheduleUrl ? (
 							<div className="space-y-3">
-								<p className="font-mono text-muted-foreground text-xs">
+								<p className="text-muted-foreground font-mono text-xs">
 									prefer a call?
 								</p>
 								<a
-									className="inline-flex h-8 items-center justify-center gap-2 rounded-md border border-border bg-input/30 px-3 font-mono text-foreground text-xs transition-colors hover:bg-input/50 focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
+									className="border-border bg-input/30 text-foreground hover:bg-input/50 focus-visible:outline-ring inline-flex h-8 items-center justify-center gap-2 rounded-md border px-3 font-mono text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
 									href={profile.scheduleUrl}
 									rel="noopener noreferrer"
 									target="_blank"
@@ -141,7 +135,7 @@ export function Contact({ profile }: ContactProps) {
 						) : null}
 					</div>
 
-					<div className="rounded-lg border border-border bg-card p-5">
+					<div className="border-border bg-card rounded-lg border p-5">
 						<form.AppForm>
 							<form
 								className="space-y-4"
@@ -155,6 +149,7 @@ export function Contact({ profile }: ContactProps) {
 										{(field) => (
 											<field.Input
 												className="h-9 font-mono"
+												disabled
 												label={
 													<>
 														NAME <span className="text-primary">*</span>
@@ -169,6 +164,7 @@ export function Contact({ profile }: ContactProps) {
 										{(field) => (
 											<field.Input
 												className="h-9 font-mono"
+												disabled
 												label={
 													<>
 														EMAIL <span className="text-primary">*</span>
@@ -184,6 +180,7 @@ export function Contact({ profile }: ContactProps) {
 										{(field) => (
 											<field.Textarea
 												className="font-mono"
+												disabled
 												label={
 													<>
 														MESSAGE <span className="text-primary">*</span>
@@ -197,37 +194,24 @@ export function Contact({ profile }: ContactProps) {
 									</form.AppField>
 
 									<div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-										<p className="font-mono text-muted-foreground text-xs">
-											protected · rate-limited
+										<p className="text-muted-foreground font-mono text-xs">
+											form offline ·{" "}
+											<a
+												className="text-primary hover:underline"
+												href={`mailto:${profile.email}`}
+											>
+												email me instead
+											</a>
 										</p>
-										<form.Subscribe
-											selector={(state) => [
-												state.canSubmit,
-												state.isValidating,
-												state.isSubmitting,
-											]}
+										<Button
+											className="font-mono"
+											disabled
+											size="lg"
+											type="button"
 										>
-											{([canSubmit, isValidating, isSubmitting]) => (
-												<Button
-													className="font-mono"
-													disabled={!canSubmit || isValidating || isSubmitting}
-													size="lg"
-													type="submit"
-												>
-													{isSubmitting ? (
-														<>
-															<Spinner />
-															sending...
-														</>
-													) : (
-														<>
-															<ArrowRightIcon />
-															send message
-														</>
-													)}
-												</Button>
-											)}
-										</form.Subscribe>
+											<ArrowRightIcon />
+											send message
+										</Button>
 									</div>
 								</FieldGroup>
 							</form>
